@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: weebs-stable-api
+    env: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CACHE_DISK
+        value: true
+      - key: CACHE_DIR
+        value: ./cache
+      - key: REQUEST_TIMEOUT_MS
+        value: 15000
+      - key: REQUEST_RETRIES
+        value: 2
+      - key: ADMIN_TOKEN
+        generateValue: true
